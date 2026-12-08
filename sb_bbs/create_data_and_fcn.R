@@ -12,7 +12,7 @@ library(readxl)
 # setwd("~/Documents/BBS/sb_bbs")
 
 # Read in data
-bbs_df_raw <- read_xlsx("data/SB BBS 5 July 2025 13426.xlsx", sheet = 3)
+bbs_df_raw <- read_xlsx("data/SB BBS 20 August 2025 13732.xlsx", sheet = 3)
 aba_list_raw <- read_csv("data/ABA_Checklist-8.17.csv")
 
 bbs_df <- janitor::clean_names(bbs_df_raw)
@@ -82,12 +82,33 @@ aba_list <- aba_list_raw %>%
   filter(!is.na(species)) %>%
   select(species) %>%
   rename(common_name = species) %>%
-  add_row(.before = 1031) %>%
-  mutate(common_name = ifelse(common_name == "(Northern) House Wren", "Northern House Wren", common_name))
-
-# Note (Northern) House Wren in ABA
+  add_row(.before = 1031)
 
 aba_list$common_name[1031] <- "Belding's Savannah Sparrow"
+
+# Names that differ between the BBS data, the ABA checklist (8.17) and Birds of
+# Santa Barbara County (2026 update), which links to this app by species name.
+# Applied to both the data and the checklist so they match on the book's name.
+# A record whose name isn't on the checklist is dropped by the join below.
+name_fixes <- c(
+  "(American) Barn Owl"       = "American Barn Owl",   # ABA checklist
+  "Barn Owl"                  = "American Barn Owl",   # older records
+  "(Northern) House Wren"     = "Northern House Wren", # ABA checklist
+  "House Wren"                = "Northern House Wren", # older records
+  "Black-crowned Night-Heron" = "Black-crowned Night Heron",
+  "Northern Goshawk"          = "American Goshawk",
+  "Warbling Vireo"            = "Western Warbling-Vireo",
+  "Yellow Warbler"            = "Northern Yellow Warbler",
+  "Whimbrel"                  = "Hudsonian Whimbrel"
+)
+aba_list <- aba_list %>% mutate(common_name = recode(common_name, !!!name_fixes))
+bbs_df <- bbs_df %>% mutate(common_name = recode(common_name, !!!name_fixes))
+
+# Report names the join would drop (e.g. after a new data download)
+dropped <- setdiff(unique(bbs_df$common_name), aba_list$common_name)
+if (length(dropped) > 0) {
+  message("Not on ABA checklist, dropped: ", paste(dropped, collapse = ", "))
+}
 
 bbs_df <- left_join(aba_list, bbs_df, by = "common_name") %>%
   filter(!is.na(record_number))

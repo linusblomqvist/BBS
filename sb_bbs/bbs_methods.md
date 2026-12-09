@@ -4,7 +4,7 @@ data from the Santa Barbara Breeding Bird Study. For more information
 about this study, see [this
 website](https://santabarbaraaudubon.org/santa-barbara-county-breeding-bird-study).
 
-As of the most recent update of this web app on 2025-08-20, the database
+As of the most recent update of this web app on 2026-12-09, the database
 contained a total of 13732 records with the following 34 types of
 breeding behavior:
 
@@ -46,11 +46,11 @@ breeding behavior:
 Some of these have been filtered out for the graphs on this web app, for
 one or both of the following reasons:
 
--   The breeding behavior does not correspond to a particular breeding
-    stage (such as “Pair in suitable habitat”), making it unsuitable for
-    the study of phenology
--   The behavior is only weak evidence of breeding (for example, “Male
-    Singing on Territory”)
+- The breeding behavior does not correspond to a particular breeding
+  stage (such as “Pair in suitable habitat”), making it unsuitable for
+  the study of phenology
+- The behavior is only weak evidence of breeding (for example, “Male
+  Singing on Territory”)
 
 This leaves 15 types of breeding behavior that are incorporated into the
 figures for individual bird species:
@@ -64,19 +64,19 @@ figures for individual bird species:
     ## [13] "Juvenile Independent"              "Copulation"                       
     ## [15] "Carrying Fecal Sac"
 
-This leaves 11257 records, or 80% of the total number of records.
+This leaves 11276 records, or 80% of the total number of records.
 
 These 15 behaviors are further grouped into 5 categories as follows:
 
--   “Nest construction” = {“Carrying Nesting Material”, “Nest Building”}
--   “Copulation and eggs in nest” = {“Copulation”, “Egg in Nest”}
--   “Nestling and brancher” = {“Carrying Food”, “Delivering Food to Nest
-    or Cavity”, “Nestling in Nest”, “Carrying Fecal Sac”, “Fledgling out
-    of Nest–Brancher”}
--   “Fledglings and families” = {“Family Group in Close Association”,
-    “Feeding Fledgling”, “Fledgling Begging”, “Fledgling under Parental
-    Care”, “Fledgling with Presumed Parent”}
--   “Juvenile Independent” = {“Juvenile Independent”}
+- “Nest construction” = {“Carrying Nesting Material”, “Nest Building”}
+- “Copulation and eggs in nest” = {“Copulation”, “Egg in Nest”}
+- “Nestling and brancher” = {“Carrying Food”, “Delivering Food to Nest
+  or Cavity”, “Nestling in Nest”, “Carrying Fecal Sac”, “Fledgling out
+  of Nest–Brancher”}
+- “Fledglings and families” = {“Family Group in Close Association”,
+  “Feeding Fledgling”, “Fledgling Begging”, “Fledgling under Parental
+  Care”, “Fledgling with Presumed Parent”}
+- “Juvenile Independent” = {“Juvenile Independent”}
 
 For the tree usage graph, the following behaviors were included:
 
@@ -94,8 +94,8 @@ of these, 9 types of tree were selected, based on them occurring most
 frequently in the data. Each “type” roughly corresponds to a genus. The
 types are:
 
-    ## [1] "Eucalyptus" "Oak"        "Pine"       "Sycamore"   "Willow"    
-    ## [6] "Cypress"    "Fig"        "Cottonwood" "Palm"
+    ## [1] "Eucalyptus" "Oak"        "Pine"       "Sycamore"   "Willow"     "Cypress"   
+    ## [7] "Fig"        "Cottonwood" "Palm"
 
 Each of the selected tree types corresponds to several different entries
 in the database. For example, “Eucalyptus” comes in the form of
